@@ -1,0 +1,133 @@
+---
+sidebar: sidebar 
+permalink: create-custom-rule.html 
+keywords: create custom rule, byor, custom rules, fsx, ontap, well architected, rule builder 
+summary: Crea una regla arquitectónica personalizada con lenguaje natural para aplicar los estándares de tu organización para FSx for ONTAP en NetApp Workload Factory. 
+---
+= Crear una regla personalizada en NetApp Workload Factory
+:hardbreaks:
+:allow-uri-read: 
+:nofooter: 
+:icons: font
+:linkattrs: 
+:imagesdir: ./media/
+
+
+[role="lead"]
+Crea reglas personalizadas para comprobar que tus recursos de FSx for ONTAP en Workload Factory cumplan los estándares de tu organización. Describe cada regla en un lenguaje sencillo, y el generador de reglas con IA convierte tu solicitud en una regla validada.
+
+.Acerca de esta tarea
+El proceso de configuración de la regla te guía en cada paso: crear la regla, revisar cómo la ha interpretado la IA y comprobar los resultados antes de programar revisiones periódicas. Mantienes el control durante todo el proceso. El sistema sugiere una regla basada en tu indicación, pero no ocurre nada hasta que la apruebes.
+
+
+NOTE: Si el administrador de tu cuenta ha desactivado las funciones de IA, aparecerá un mensaje y no podrás crear ni editar reglas personalizadas. Ponte en contacto con tu administrador o link:https://docs.netapp.com/us-en/workload-setup-admin/manage-genai-features.html["conoce la administración de IA"^].
+
+.Antes de empezar
+* Has configurado las credenciales de AWS con acceso de solo lectura.
+* Dispones de credenciales de ONTAP con permisos de visualización.
+* Tienes un enlace o un agente configurado para la conectividad de FSx for ONTAP.
+* Entiendes que la creación de reglas personalizadas utiliza el servicio Bedrock AI de NetApp.
+
+
+
+
+[[create-a-rule]]
+== Crear una regla
+
+.Pasos
+. Inicie sesión con uno de los link:https://docs.netapp.com/us-en/workload-setup-admin/console-experiences.html["experiencias de consola"^]botones .
+. Selecciona el menú image:workloads-menu-icon.png["El ícono del menú de hamburguesa se utiliza para navegar a cargas de trabajo como almacenamiento, eda, ai, bases de datos, vmware y administración."] y luego selecciona *Well-architected* > *Rule builder*.
++
+Al abrir el generador de reglas, se muestran ejemplos de indicaciones para ayudarte a redactar tu regla personalizada. Puedes seleccionar *Copiar indicación* para copiar un ejemplo de indicación en el cuadro de texto del cuadro de diálogo de IA.
+
+. En el campo *Crear una regla*, introduce la descripción de tu regla en lenguaje natural. Sé lo más específico posible en cuanto a:
++
+** Qué tipo de recurso estás comprobando (sistema de archivos, volumen o caché).
+** Qué condición estás validando.
+** Qué umbral define el cumplimiento.
+** Por qué es importante esta norma (opcional pero recomendable).
+
+
+. Selecciona image:arrow.png["El icono del menú se usa para empezar a generar reglas., width=18"].
++
+La IA analiza tu solicitud y genera una definición de regla.
+
+
+
+
+
+[[review-the-ai-interpretation]]
+== Revisa la interpretación de la IA
+
+El generador de reglas muestra:
+
+Interpretación procesada:: Cómo entendió la IA tu solicitud en lenguaje sencillo.
+Definición de regla:: La regla estructurada que incluye el tipo de recurso, la lógica de condiciones y los criterios de evaluación.
+Razonamiento:: Por qué la IA interpretó tu solicitud de esta manera.
+Indicador de confianza:: El grado de confianza del sistema en la interpretación.
+
+
+.Pasos
+. Revisa la interpretación para asegurarte de que se ajusta a lo que querías decir.
+. Comprueba que la definición de la regla sea correcta. Si la interpretación no está clara o es errónea, el sistema podría plantear preguntas como:
++
+** ¿Qué recurso hay que consultar?
+** ¿Qué valor o límite define el cumplimiento?
+** ¿Con qué frecuencia debe ejecutarse la regla?
+
+
+. Responde a las preguntas aclaratorias de la IA.
++
+Es posible que la IA te pida que elijas entre varias opciones para comprender mejor lo que necesitas. Responde a cada pregunta y selecciona *Continuar*, o selecciona *Omitir* para saltarte las preguntas opcionales.
+
+. Después de responder todas las preguntas, selecciona *Continuar* para crear tu regla.
+
+
+
+
+[[test-the-rule]]
+== Comprueba la regla
+
+Antes de guardar o programar la regla, realiza una prueba para comprobar a qué recursos afecta la regla.
+
+.Pasos
+. Selecciona *Validar regla*.
++
+El sistema evalúa todos los recursos en el alcance según la lógica de tu regla.
+
+. Revisa los resultados de la validación:
++
+** Recursos evaluados: número total de recursos revisados
+** Conformes: recursos que cumplen los criterios de la regla
+** No conformes: recursos que no cumplen los criterios
+** Evaluaciones fallidas: recursos que no se han podido evaluar (con detalles del error)
+
+
+
+
+
+
+[[save-or-schedule-the-rule]]
+== Guardar o programar la regla
+
+Una vez que hayas validado tu regla, puedes guardarla como borrador o configurarla para que se ejecute periódicamente.
+
+.Pasos
+. Debe realizar una de las siguientes acciones:
++
+** Para programar una evaluación periódica, configura la frecuencia de la evaluación y selecciona *Programar*. La regla está activada y se ejecuta según la programación definida.
+** Para guardar después de la validación sin programarla, selecciona *Guardar como borrador*. La regla se guarda, pero no se evalúa hasta que la programes.
+** Para eliminar la regla, selecciona *Eliminar*.
+
+
+
+
+.Resultado
+Tu regla personalizada se ha creado y aparece en el catálogo de reglas. Si estableces una programación, la regla comprueba tus recursos de FSx for ONTAP con la frecuencia especificada. Si más adelante editas la regla, el sistema te guiará por los mismos pasos—chat, revisión, aprobación y validación—antes de que guardes la versión actualizada.
+
+
+
+[[whats-next]]
+== El futuro
+
+link:manage-custom-rules.html["Gestiona reglas personalizadas"]

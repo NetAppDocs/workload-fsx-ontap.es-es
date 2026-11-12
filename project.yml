@@ -92,6 +92,14 @@ sidebar:
         url: "/configuration-analysis.html"
       - title: Implemente configuraciones de sistemas de archivos bien diseñadas
         url: "/improve-configurations.html"
+      - title: Reglas personalizadas
+        entries:
+        - title: Conoce las reglas personalizadas
+          url: "/learn-custom-rules.html"
+        - title: Crear una regla personalizada
+          url: "/create-custom-rule.html"
+        - title: Gestiona reglas personalizadas
+          url: "/manage-custom-rules.html"
     - title: Seguimiento y análisis de FSx para los costos de ONTAP
       url: "/track-costs.html"
     - title: Gestionar volúmenes
