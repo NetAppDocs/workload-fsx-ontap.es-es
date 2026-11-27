@@ -1,17 +1,17 @@
 ---
 sidebar: sidebar 
 permalink: manage-volume-settings.html 
-keywords: volume tags, edit volume tags, edit tags, enable immutable files, disable immutable files, lock files, unlock files, storage efficiency change, update storage efficiency 
-summary: Modificar las cargas de trabajo de los volúmenes, editar las etiquetas de los volúmenes, actualizar la eficiencia del almacenamiento y gestionar la configuración de los archivos inmutables para los volúmenes de FSx for ONTAP en NetApp Workload Factory. 
+keywords: volume tags, edit volume tags, edit tags, manage mount points, mount points, junction paths, enable immutable files, disable immutable files, lock files, unlock files, storage efficiency change, update storage efficiency 
+summary: Modifica las cargas de trabajo de los volúmenes, gestiona los puntos de montaje, edita las etiquetas de los volúmenes, actualiza la eficiencia del almacenamiento y gestiona la configuración de los archivos inmutables para los volúmenes de FSx for ONTAP en NetApp Workload Factory. 
 ---
-= Gestiona la configuración de volúmenes en NetApp Workload Factory
+= Gestiona la configuración de volúmenes de FSx para ONTAP en NetApp Workload Factory
 :allow-uri-read: 
 :icons: font
 :imagesdir: ./media/
 
 
 [role="lead"]
-Personaliza la configuración de volúmenes de FSx for ONTAP en NetApp Workload Factory para adaptarla a las necesidades de tu organización. Puedes definir cargas de trabajo y etiquetas de volúmenes para clasificar los recursos, actualizar la configuración de eficiencia del almacenamiento para optimizar el espacio y el ahorro de costes, y gestionar la configuración de archivos inmutables para controlar la retención de datos y protegerlos frente a cambios no autorizados.
+Personaliza la configuración de los volúmenes de FSx for ONTAP en NetApp Workload Factory para adaptarla a las necesidades de tu organización. Puedes configurar las cargas de trabajo y las etiquetas de los volúmenes para clasificar los recursos, actualizar la configuración de eficiencia del almacenamiento para optimizar el espacio y el ahorro de costes, gestionar los puntos de montaje (rutas de unión) para controlar dónde se montan los volúmenes y gestionar la configuración de archivos inmutables para controlar la retención de datos y protegerlos contra cambios no autorizados.
 
 
 
@@ -25,9 +25,25 @@ Actualiza las cargas de trabajo de un volumen para que se ajusten a los casos de
 . Seleccione el menú image:workloads-menu-icon.png["El ícono del menú de hamburguesa se utiliza para navegar a cargas de trabajo como almacenamiento, eda, ai, bases de datos, vmware y administración."] y luego seleccione *Almacenamiento*.
 . En el menú de Storage, selecciona *Volumes explorer*.
 . Selecciona el menú de acciones del volumen para el que quieres actualizar la carga de trabajo.
-. Selecciona *Advanced actions* y, a continuación, *Change workloads*.
+. Selecciona *Acciones avanzadas* y luego *Modificar cargas de trabajo*.
 . En el cuadro de diálogo «Cambiar cargas de trabajo», selecciona las cargas de trabajo correctas para el volumen.
 . Seleccione *Aplicar* para guardar los cambios.
+
+
+
+
+[[manage-mount-points-junction-paths]]
+== Gestionar puntos de montaje (rutas de unión)
+
+Gestiona dónde se montan los volúmenes en el espacio de nombres de una VM de almacenamiento. Workload Factory comprueba las dependencias antes de desmontar un volumen. No puedes desmontar un volumen que tenga otros volúmenes montados debajo de él, y recibes una advertencia cuando el volumen tiene recursos compartidos SMB.
+
+.Pasos
+. Inicie sesión con uno de los link:https://docs.netapp.com/us-en/workload-setup-admin/console-experiences.html["experiencias de consola"^]botones .
+. Seleccione el menú image:workloads-menu-icon.png["El ícono del menú de hamburguesa se utiliza para navegar a cargas de trabajo como almacenamiento, eda, ai, bases de datos, vmware y administración."] y luego seleccione *Almacenamiento*.
+. En el menú de Storage, selecciona *Volumes explorer*.
+. Selecciona el menú de acciones del volumen para el que quieras gestionar los puntos de montaje.
+. Selecciona *Acciones avanzadas* y luego *Gestionar puntos de montaje*.
+. En la página «Gestionar puntos de montaje», puedes montar, desmontar o cambiar el punto de montaje (ruta de unión) del volumen.
 
 
 
@@ -42,7 +58,7 @@ Las etiquetas pueden ayudarle a categorizar sus recursos.  Puede agregar, editar
 . Seleccione el menú image:workloads-menu-icon.png["El ícono del menú de hamburguesa se utiliza para navegar a cargas de trabajo como almacenamiento, eda, ai, bases de datos, vmware y administración."] y luego seleccione *Almacenamiento*.
 . En el menú de Storage, selecciona *Volumes explorer*.
 . Selecciona el menú de acciones del volumen para modificar las etiquetas.
-. Seleccione *Acciones básicas* y luego *Editar etiquetas de volumen*.
+. Selecciona *Acciones básicas* y luego *Editar etiquetas de volumen*.
 . En la página Editar etiquetas de volumen, agregue, edite o elimine etiquetas.
 +
 La cantidad máxima de etiquetas que se puede aplicar a un volumen es 50.
@@ -57,7 +73,7 @@ La cantidad máxima de etiquetas que se puede aplicar a un volumen es 50.
 
 Actualiza la configuración de eficiencia de almacenamiento después de la creación del volumen.
 
-La función de eficiencia del almacenamiento incluye deduplicación, compresión de datos y compactación de datos para conseguir un ahorro de espacio óptimo en una unidad FlexVol volume. La deduplicación elimina los bloques de datos duplicados. La compresión de datos comprime los bloques de datos para reducir la cantidad de almacenamiento físico necesaria. La compactación de datos almacena más datos en menos espacio para aumentar la eficiencia del almacenamiento.
+La función de eficiencia del almacenamiento incluye la deduplicación, la compresión de datos y la compactación de datos para lograr un ahorro óptimo de espacio en un FlexVol volume. La deduplicación elimina los bloques de datos duplicados. La compresión de datos comprime los bloques de datos para reducir la cantidad de almacenamiento físico necesario. La compactación de datos permite almacenar más datos en menos espacio para aumentar la eficiencia del almacenamiento.
 
 Si eligió no habilitar la eficiencia de almacenamiento cuando creó un volumen, puede habilitar el ajuste para el posible ahorro de espacio y costes en cualquier momento.
 
@@ -78,7 +94,7 @@ Los volúmenes utilizan thin provisioning tanto si se habilita como si se deshab
 [[manage-immutable-files-for-a-volume-in-netapp-workload-factory]]
 == Administrar archivos inmutables para un volumen en NetApp Workload Factory
 
-Es posible actualizar ciertos ajustes de archivos inmutables de un volumen cuando la función está habilitada, como la política de retención y los períodos, el período de compromiso automático y el modo de adición de volúmenes.
+Cuando la función de archivos inmutables está habilitada para un volumen, puedes actualizar configuraciones como la política y los períodos de retención, el período de autocommit y el modo append del volumen.
 
 Solo puedes habilitar los archivos inmutables durante link:create-volume.html["creación de volúmenes"].
 
@@ -88,12 +104,12 @@ Solo puedes habilitar los archivos inmutables durante link:create-volume.html["c
 . En el menú de Storage, selecciona *Volumes explorer*.
 . Selecciona el menú de acciones del volumen que deseas actualizar.
 . Selecciona *Acciones de protección de datos* y luego *Administrar archivos inmutables*.
-. En la página Gestionar archivos inmutables, puede actualizar lo siguiente:
+. En la página «Gestionar archivos inmutables», actualiza lo siguiente:
 +
-** *Período de retención*: Selecciona *Sin especificar* o *Especificar periodo*.
+** *Plazo de conservación*: selecciona *Sin especificar* o *Especificar plazo*.
 +
 *** *Sin especificar*: el plazo mínimo por defecto es de 0 años y el plazo máximo por defecto es de 30 años.
-*** *Especificar periodo*: Opción para definir la política de retención, los periodos mínimos y máximos, la función de autoconfirmación y la función de modo de adición de volumen. Proporcione los siguientes detalles:
+*** *Especificar periodo*: define la política de retención, los periodos mínimo y máximo, la función de autocommit y la función de modo append de volumen. Facilita los siguientes datos:
 +
 **** *Política de retención*: Este período debe ser mayor o igual que el período de retención mínimo y menor o igual que el período de retención máximo.
 **** *Periodos mínimos y máximos*: Establece los periodos mínimo y máximo para confirmar archivos en este volumen en un estado de GUSANO inmutable.
@@ -101,9 +117,9 @@ Solo puedes habilitar los archivos inmutables durante link:create-volume.html["c
 
 
 
-** *Autocommit*: Habilita o deshabilita la función para confirmar automáticamente archivos A WORM que no se hayan modificado durante el período de autocommit.
-** *Eliminación privilegiada*: habilita o deshabilita la función.  Al habilitar esta función, un administrador de SnapLock puede eliminar un volumen WORM no vencido.  Esta función solo es compatible con el modo de retención empresarial.
-** *Modo de adición de volumen*: activa o desactiva la función. Al activar el modo de adición de volumen, podrás añadir contenido nuevo a los archivos WORM.
+** *Autocommit*: activa o desactiva la función que permite confirmar automáticamente los archivos en WORM cuando no se han modificado durante el periodo de Autocommit.
+** *Eliminación con privilegios*: activa o desactiva la función. Al activar la función, un administrador de SnapLock puede eliminar un volumen WORM que aún no haya caducado. Esta función solo es compatible con el modo de retención Enterprise.
+** *Modo de anexado de volumen*: activa o desactiva la función. Al activar el modo de anexado de volumen, podrás añadir contenido nuevo a los archivos WORM.
 
 
 . Seleccione *aplicar*.

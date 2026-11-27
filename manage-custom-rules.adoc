@@ -14,18 +14,18 @@ summary: Visualiza, edita, pausa, reanuda, prueba y elimina reglas arquitectóni
 
 
 [role="lead"]
-El catálogo de reglas de NetApp Workload Factory te ofrece un único lugar desde el que gestionar todas tus reglas arquitectónicas personalizadas. Puedes consultar los detalles y los resultados de las reglas, editarlas, realizar pruebas rápidas, pausar o reanudar evaluaciones programadas y eliminar las reglas que ya no necesites.
+El catálogo de reglas de NetApp Workload Factory te ofrece un único lugar para gestionar todas tus reglas arquitectónicas personalizadas. Puedes consultar los detalles y los resultados de las reglas, editarlas, activar notificaciones para las ejecuciones programadas, realizar pruebas rápidas, pausar o reanudar evaluaciones programadas y eliminar las reglas que ya no necesites.
 
 
 
 [[view-the-rules-catalog]]
 == Ver el catálogo de reglas
 
-El catálogo de reglas muestra todas las reglas que has creado, su estado, su programación y los últimos resultados.
+El catálogo de reglas muestra todas las reglas que has creado, su estado, su programación, los últimos resultados y si las notificaciones están activadas.
 
 .Pasos
 . Inicie sesión con uno de los link:https://docs.netapp.com/us-en/workload-setup-admin/console-experiences.html["experiencias de consola"^]botones .
-. Selecciona el menú image:workloads-menu-icon.png["El ícono del menú de hamburguesa se utiliza para navegar a cargas de trabajo como almacenamiento, eda, ai, bases de datos, vmware y administración."] y luego selecciona *Well-architected* > *Rule builder*.
+. Selecciona el menú image:workloads-menu-icon.png["El ícono del menú de hamburguesa se utiliza para navegar a cargas de trabajo como almacenamiento, eda, ai, bases de datos, vmware y administración."] y, a continuación, selecciona *Well-architected* > *Custom rules*.
 . Selecciona *Ver tus reglas* para abrir el catálogo de reglas.
 
 
@@ -43,6 +43,29 @@ Los resultados muestran qué recursos cumplen tu norma y cuáles no.
 
 
 Si la comprobación ha fallado en algunos elementos, lee el mensaje de error para ver por qué. Las causas más habituales son problemas de conexión, falta de permisos o un enlace que no se ha configurado.
+
+
+
+[[receive-notifications-for-a-scheduled-custom-rule]]
+== Recibe notificaciones de una regla personalizada programada
+
+Recibe una notificación cuando finalice una regla personalizada programada para que puedas revisar los resultados sin necesidad de iniciar sesión.
+
+Las notificaciones están desactivadas por defecto y deben activarse para cada regla. Tras cada ejecución programada, Workload Factory envía una notificación a través de los canales ya configurados para la cuenta. Cualquier usuario de la cuenta puede activar o desactivar las notificaciones. Las pruebas manuales no envían notificaciones.
+
+.Antes de empezar
+Comprueba que la regla pueda ejecutarse según lo programado y que tu cuenta pueda enviar notificaciones.
+
+* Solo puedes modificar esta configuración cuando la regla esté programada.
+* El servicio de notificaciones de Workload Factory está activado. link:https://docs.netapp.com/us-en/workload-setup-admin/configure-notifications.html["Configurar las notificaciones en Workload Factory"^].
+
+
+.Pasos
+. En el catálogo de reglas, selecciona la regla.
+. Si la opción *Notificarme* no está disponible porque la regla no está programada, programa la regla y vuelve a abrirla.
+. Si la opción *Notify me* no está disponible porque no se han configurado las notificaciones, configura las notificaciones para la cuenta y luego vuelve a abrir la regla.
+. Activa la opción *Notificarme* y elige si quieres recibir notificaciones de todas las ejecuciones programadas o solo de aquellas que fallen o se completen parcialmente.
+
 
 
 
@@ -81,14 +104,14 @@ El sistema muestra qué cambió respecto a la regla actual antes de guardarla.
 
 
 
-Mientras editas una regla, esta aparece como *En edición* para ti. Los demás usuarios siguen viendo la regla programada actual, y las ejecuciones programadas continúan con normalidad hasta que guardes los cambios.
+Mientras editas una regla, esta aparece como *En edición* para ti. Los demás usuarios siguen viendo la regla programada actual, y las ejecuciones programadas continúan con normalidad hasta que guardes los cambios. Editar una regla no activa ni desactiva sus notificaciones.
 
 
 
 [[pause-a-rule]]
 == Poner en pausa una regla
 
-Pausa una regla para detener las evaluaciones sin eliminarla. Las reglas en pausa permanecen en el catálogo y puedes reanudarlas en cualquier momento.
+Pausa una regla para detener las evaluaciones sin eliminarla. Las reglas en pausa permanecen en el catálogo y puedes reanudarlas en cualquier momento. Pausar una regla no activa ni desactiva sus notificaciones.
 
 .Pasos
 . En el catálogo de reglas, selecciona la regla que quieras pausar.
@@ -121,7 +144,7 @@ La regla se elimina del catálogo. Se borra todo el historial de evaluaciones.
 [[run-a-quick-test]]
 == Haz una prueba rápida
 
-Realiza una prueba rápida en cualquier momento para comprobar el cumplimiento actual sin tener que esperar a la próxima ejecución programada.
+Realiza una prueba rápida en cualquier momento para comprobar el estado actual de cumplimiento sin tener que esperar a la próxima ejecución programada. Una prueba rápida no envía ninguna notificación.
 
 .Pasos
 . En el catálogo de reglas, selecciona la regla que quieras evaluar.

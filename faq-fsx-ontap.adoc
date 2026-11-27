@@ -61,7 +61,7 @@ Añadir pares de HA solo se aplica a los sistemas de archivos Single-AZ de segun
 link:add-ha-pairs.html["Añade pares de HA"].
 
 .¿Cuál es la diferencia entre las credenciales de ONTAP primarias y las restringidas?
-De forma predeterminada, un sistema de archivos utiliza credenciales ONTAP primarias, es decir, tus credenciales principales para gestionar el sistema de archivos. Las credenciales restringidas se utilizan únicamente para operaciones de IA, como Ask Me, Rule builder y Custom dashboards. Si no has proporcionado credenciales restringidas, Workload Factory crea credenciales ONTAP de solo lectura para esas operaciones. Gestionar las credenciales requiere un enlace.
+Por defecto, un sistema de archivos utiliza credenciales principales de ONTAP, es decir, tus credenciales principales para gestionar el sistema de archivos. Las credenciales restringidas se utilizan únicamente para operaciones de IA, como Ask Me, Custom rules y Custom dashboards. Si no has proporcionado credenciales restringidas, Workload Factory crea credenciales de ONTAP de solo lectura para esas operaciones. Para gestionar las credenciales, necesitas un enlace.
 
 link:manage-file-system-settings.html["Gestionar las credenciales de ONTAP"]
 
