@@ -203,7 +203,7 @@ La optimización de costes te ayuda a obtener el máximo valor para tu negocio m
 
 * *Nivel de datos inactivos*
 +
-Activa la organización en niveles de los datos fríos para reducir la utilización del nivel de almacenamiento SSD. Aplica una política de organización en niveles a todos los volúmenes destinados al almacenamiento general de datos. Para los volúmenes de base de datos que no sean volúmenes primarios de SAP HANA, activa la organización en niveles de los datos fríos cuando corresponda. FSx for ONTAP analiza continuamente los datos en busca de datos fríos y los mueve al nivel de pool de capacidad sin interrupciones.
+Habilita la organización por niveles de datos fríos para reducir la utilización del nivel de almacenamiento SSD. Aplica una política de organización por niveles a todos los volúmenes centrados en el almacenamiento general de datos. Para los volúmenes de bases de datos que no sean volúmenes primarios de SAP HANA, habilita la organización por niveles de datos fríos cuando corresponda. Usa la política de organización por niveles "None" para los volúmenes de datos, registros y compartidos de SAP HANA para que los datos activos de la base de datos permanezcan en el almacenamiento de alto rendimiento. FSx for ONTAP analiza continuamente los datos en busca de datos fríos y los mueve al nivel del pool de capacidad sin interrupciones.
 
 * *Eficiencia en el almacenamiento*
 +
